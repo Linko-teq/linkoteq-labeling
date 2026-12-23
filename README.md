@@ -5,7 +5,7 @@ Development copy of Main-website at 35e0e479a2d6ff8a7d93f0c4f18d70c84e63297b. No
 ## Local setup
 
 Use Node 24. Run `npm ci`, `npm test`, `npm run build`, `npm run typecheck` and `npm run dev`.
-Visit the root to sign in with a test account. The two workspaces are /structural-labeling and /structural-labeling/regionkit.
+Visit the root to sign in with a test account. Open /structural-labeling for the native editor. The legacy RegionKit URL redirects there, matching the website. Its components remain available in source for maintenance.
 
 For authenticated testing configure NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY in .env.local for an isolated test project with the existing labeling schema, permissions, RPCs and storage. The empty shell builds without them. Set LABELING_OWNER_EMAIL server-side only for authorized diagnostics. The diagnostic endpoint fails closed without it. Keep production secrets, private plans and datasets out of this public repository. Use synthetic evidence only.
 
