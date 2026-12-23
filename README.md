@@ -1,10 +1,16 @@
 # Linkoteq Labeling
 
-Role 2 maintains this public extraction of the structural labeling library.
-The five source and rules files retain their original paths and contents from Linko-teq/Main-website at 35e0e479a2d6ff8a7d93f0c4f18d70c84e63297b.
+Development copy of Main-website at 35e0e479a2d6ff8a7d93f0c4f18d70c84e63297b. No automatic sync or deployment.
 
-Run `npm test` with Node 24. No install, credentials or network required.
+## Local setup
 
-The website remains the active editor and API. Keep drawings, exports, keys and datasets out of this repository. GPT7 intake requires owner approval and validated coordinates. Proposals remain separate from observations and reconstructed geometry. This library neither admits datasets nor starts training.
+Use Node 24. Run `npm ci`, `npm test`, `npm run build`, `npm run typecheck` and `npm run dev`.
+Visit the root to sign in with a test account. The two workspaces are /structural-labeling and /structural-labeling/regionkit.
 
-Before switching consumers, compare against the current website, test authenticated editor and API behavior in isolation, and verify permission and export parity. Until then the website has no dependency on this branch. Closing the draft leaves the live system unchanged.
+For authenticated testing configure NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY in .env.local for an isolated test project with the existing labeling schema, permissions, RPCs and storage. The empty shell builds without them. Set LABELING_OWNER_EMAIL server-side only for authorized diagnostics. The diagnostic endpoint fails closed without it. Keep production secrets, private plans and datasets out of this public repository. Use synthetic evidence only.
+
+## Integration
+
+The app, API and library retain their website paths. The root sign-in, minimal Supabase adapter and Next configuration belong to this standalone project. Do not overwrite shared website files. The worker Dockerfile includes Phase 2 dependencies. Queue, external dispatch, GitHub handoff, storage and database access require separately provisioned test services. No production workflows are included.
+
+Branch from this extraction for development. Submit changes for review. A website maintainer must review the diff against the pinned source, port only approved labeling changes to a separate website PR and verify auth, cross-user isolation, uploads, annotations, review and export in preview. Keep proposed detections distinct from observed evidence and reconstructed geometry. Approval does not admit data or authorize training. Closing this draft leaves production untouched.

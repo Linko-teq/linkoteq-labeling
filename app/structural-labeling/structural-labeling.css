@@ -1,0 +1,274 @@
+.structural-labeling-shell {
+  width: 100%;
+}
+
+.structural-labeling-shell main,
+.structural-labeling-shell .labeling-page {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 32px 20px 64px;
+  box-sizing: border-box;
+}
+
+.structural-labeling-shell .labeling-toolbar,
+.structural-labeling-shell .action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.structural-labeling-shell .labeling-grid {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: 24px !important;
+  align-items: start !important;
+}
+
+.structural-labeling-shell .candidate-queue {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.structural-labeling-shell .candidate-list {
+  display: grid !important;
+  grid-template-rows: repeat(2, minmax(78px, auto));
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 30px) / 4);
+  gap: 10px;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 2px 2px 10px;
+  box-sizing: border-box;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 2px;
+  overscroll-behavior-inline: contain;
+  scrollbar-gutter: stable;
+}
+
+.structural-labeling-shell .candidate-card {
+  width: 100%;
+  min-width: 0;
+  min-height: 78px;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  text-align: left;
+  border-radius: 8px;
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+  word-break: break-word !important;
+  line-height: 1.35;
+  scroll-snap-align: start;
+}
+
+.structural-labeling-shell .candidate-card strong,
+.structural-labeling-shell .candidate-card small,
+.structural-labeling-shell .candidate-heading h2,
+.structural-labeling-shell .candidate-heading p {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere !important;
+  word-break: break-word !important;
+  white-space: normal !important;
+}
+
+.structural-labeling-shell .candidate-card small {
+  margin-top: 5px;
+}
+
+.structural-labeling-shell .candidate-card.selected {
+  outline: 2px solid #2563eb;
+}
+
+.structural-labeling-shell .candidate-detail {
+  min-width: 0;
+  overflow: visible;
+}
+
+.structural-labeling-shell .candidate-heading {
+  margin-bottom: 12px;
+}
+
+.structural-labeling-shell .candidate-detail button,
+.structural-labeling-shell .candidate-detail input,
+.structural-labeling-shell .candidate-detail select {
+  min-height: 38px;
+}
+
+.structural-labeling-shell .candidate-detail details {
+  margin-top: 16px;
+}
+
+.structural-labeling-shell .candidate-detail pre {
+  max-width: 100%;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.structural-labeling-shell .candidate-detail .annotation-editor {
+  min-height: 0 !important;
+  height: auto !important;
+}
+
+.structural-labeling-shell .candidate-detail .annotation-viewport {
+  min-height: 0 !important;
+  max-height: 75vh;
+}
+
+.structural-labeling-shell .candidate-detail section[style*="min-height"] {
+  min-height: 0 !important;
+}
+
+.structural-labeling-shell .candidate-detail section > div[style*="72vh"],
+.structural-labeling-shell .candidate-detail section > div[style*="520px"] {
+  min-height: 0 !important;
+  height: auto !important;
+}
+
+@media (max-width: 900px) {
+  .structural-labeling-shell .candidate-list {
+    grid-auto-columns: calc((100% - 20px) / 3);
+  }
+}
+
+@media (max-width: 640px) {
+  .structural-labeling-shell main,
+  .structural-labeling-shell .labeling-page {
+    padding: 20px 12px 48px;
+    font-size: 15px;
+  }
+
+  .structural-labeling-shell .candidate-list {
+    grid-auto-columns: calc((100% - 10px) / 2);
+  }
+
+  .structural-labeling-shell .candidate-card {
+    font-size: 13px;
+    padding: 10px;
+  }
+}
+
+
+/* Responsive annotation work area: keep controls usable without clipping the drawing. */
+.structural-labeling-shell .structural-annotation-workspace {
+  min-width: 0;
+  max-width: 100%;
+}
+.structural-labeling-shell .structural-annotation-toolbar {
+  position: relative !important;
+  top: auto !important;
+  gap: 8px 10px !important;
+  padding: 12px !important;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+}
+.structural-labeling-shell .structural-annotation-toolbar button,
+.structural-labeling-shell .structural-annotation-toolbar input,
+.structural-labeling-shell .structural-annotation-toolbar label {
+  flex-shrink: 0;
+}
+.structural-labeling-shell .structural-annotation-toolbar input[type="range"] {
+  max-width: 110px;
+}
+.structural-labeling-shell .structural-annotation-viewport {
+  height: clamp(360px, 65dvh, 920px) !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overscroll-behavior: contain;
+}
+.structural-labeling-shell .structural-focus-toggle {
+  font-weight: 700;
+  border: 1px solid #2563eb;
+  border-radius: 7px;
+  padding: 8px 12px;
+}
+.structural-labeling-shell .structural-annotation-workspace.is-focused {
+  position: fixed;
+  inset: 0;
+  z-index: 1260;
+  width: 100% !important;
+  height: 100dvh !important;
+  max-width: none !important;
+  overflow: auto;
+  padding: 12px clamp(10px, 2vw, 28px);
+  box-sizing: border-box;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+}
+.structural-labeling-shell .structural-annotation-workspace.is-focused .structural-annotation-toolbar {
+  position: sticky !important;
+  top: 0 !important;
+  flex: 0 0 auto;
+  z-index: 25;
+}
+.structural-labeling-shell .structural-annotation-workspace.is-focused .structural-annotation-viewport {
+  flex: 1 1 auto;
+  height: auto !important;
+  min-height: 260px !important;
+  max-height: none !important;
+}
+@media (max-width: 640px) {
+  .structural-labeling-shell .structural-annotation-toolbar {
+    padding: 8px !important;
+  }
+  .structural-labeling-shell .structural-annotation-toolbar button,
+  .structural-labeling-shell .structural-annotation-toolbar label {
+    min-height: 44px;
+  }
+  .structural-labeling-shell .structural-annotation-toolbar button {
+    min-width: 44px;
+  }
+  .structural-labeling-shell .structural-annotation-workspace.is-focused .structural-annotation-toolbar {
+    position: relative !important;
+  }
+  .structural-labeling-shell .structural-annotation-viewport {
+    height: clamp(320px, 55dvh, 650px) !important;
+  }
+  .structural-labeling-shell .structural-annotation-workspace.is-focused {
+    padding: 8px;
+  }
+}
+
+/* Native studio layout; existing canvas and coordinate logic are unchanged. */
+.structural-labeling-shell .studio-grid {grid-template-columns:minmax(230px, 300px) minmax(0, 1fr) !important;gap:16px !important;margin-top:16px}
+.structural-labeling-shell .studio-grid .candidate-list {display:flex !important;flex-direction:column;max-height:70vh;overflow:auto;scroll-snap-type:none;padding:4px}
+.structural-labeling-shell .studio-grid .candidate-card {border:1px solid #cbd5e1;cursor:pointer;min-height:64px}
+.structural-labeling-shell .studio-grid .candidate-card strong {white-space:nowrap !important;overflow:hidden;text-overflow:ellipsis;word-break:normal !important}
+.structural-labeling-shell .candidate-queue>label {display:grid;gap:4px;margin-bottom:12px}
+.structural-labeling-shell .candidate-queue input:not([type=checkbox]),.structural-labeling-shell .candidate-queue select {width:100%;min-height:42px;box-sizing:border-box}
+.structural-labeling-shell .studio-status {display:inline-block;padding:3px 8px;border-radius:999px;font-weight:600;background:#e2e8f0;color:#334155}
+.structural-labeling-shell .studio-status[data-state="owner-approved"] {background:#dcfce7;color:#166534}
+.structural-labeling-shell .studio-status[data-state="owner-rejected"],.structural-labeling-shell .studio-status[data-state="unsuitable-for-labeling"] {background:#fee2e2;color:#991b1b}
+.structural-labeling-shell .studio-status[data-state="submitted-for-owner-qa"] {background:#fef3c7;color:#92400e}
+.structural-labeling-shell .studio-status[data-state="revision-required"] {background:#ffedd5;color:#9a3412}
+.structural-labeling-shell .studio-status[data-state="labeling-in-progress"],.structural-labeling-shell .studio-status[data-state="suitable-for-labeling"] {background:#dbeafe;color:#1e40af}
+.structural-labeling-shell .studio-history {display:grid;gap:8px;margin-top:20px;border:1px solid #cbd5e1;padding:14px;border-radius:12px}
+.structural-labeling-shell .studio-revision,.structural-labeling-shell .studio-event {display:grid;gap:4px;text-align:start;padding:10px;border:1px solid #cbd5e1;border-radius:8px}
+.structural-labeling-shell .studio-revision[aria-pressed=true] {outline:2px solid #2563eb}
+.structural-labeling-shell .studio-notice {padding:10px;border-inline-start:4px solid #d97706;background:#fff7ed;color:#9a3412}
+.structural-labeling-shell .studio-help {margin-block:8px}
+.structural-labeling-shell .studio-assistant-draft {margin:12px 0;padding:12px 14px;border:1px solid #d97706;border-left:4px solid #d97706;border-radius:8px;background:#fffbeb;color:#713f12}
+.structural-labeling-shell .studio-assistant-draft p {margin:6px 0 0}
+.structural-labeling-shell .studio-back {display:none}
+.structural-labeling-shell .labeling-technical-tools {max-width:1400px;margin:0 auto 32px;padding:12px 20px}
+.structural-labeling-shell .studio-grid .candidate-detail .candidate-heading {position:sticky;top:0;z-index:10;background:var(--background,#fff);padding:8px 0}
+@media(max-width:760px){
+ .structural-labeling-shell .studio-grid {grid-template-columns:minmax(0,1fr) !important}
+ .structural-labeling-shell .studio-grid:not(.queue-open) .candidate-queue,.structural-labeling-shell .studio-grid.queue-open .candidate-detail {display:none}
+ .structural-labeling-shell .studio-grid .candidate-list {max-height:none}
+ .structural-labeling-shell .studio-back {display:inline-block}
+ .structural-labeling-shell .studio-grid .candidate-detail .candidate-heading {position:static}
+}
+
+.structural-labeling-shell .studio-owner-overview {margin-block:16px;padding:14px;border:1px solid #cbd5e1;border-radius:12px}
+.structural-labeling-shell .studio-owner-overview h2 {margin:0 0 10px;font-size:1.1rem}
+.structural-labeling-shell .studio-owner-counts {display:flex;flex-wrap:wrap;gap:8px}
+.structural-labeling-shell .studio-owner-counts button {display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 12px;border:1px solid #94a3b8;border-radius:8px}
+.structural-labeling-shell .studio-owner-counts strong {font-size:1.2rem;font-variant-numeric:tabular-nums}
+.structural-labeling-shell .studio-work-attribution {margin-top:6px;padding-top:6px;border-top:1px solid #cbd5e1;overflow-wrap:anywhere}
+.structural-labeling-shell .studio-work-attribution p {margin-block:4px}
